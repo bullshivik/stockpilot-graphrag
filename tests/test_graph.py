@@ -30,9 +30,9 @@ def test_loads_sample_data_and_builds_tenant_scoped_graph():
     data = load_sample_data()
     graph = build_knowledge_graph(data)
 
-    assert len(data.businesses) == 2
-    assert len(data.items) == 14
-    assert len(data.item_relationships) == 8
+    assert len(data.businesses) == 3
+    assert len(data.items) == 22
+    assert len(data.item_relationships) == 14
     assert isinstance(graph, nx.MultiDiGraph)
 
     coffee = "item:item-coffee-001"
@@ -387,3 +387,124 @@ def test_graph_rag_context_clears_graph_when_product_has_no_stock_at_requested_l
     assert result["graph_neighborhood"] is None
     assert result["graph_highlights"] == {"nodes": [], "edges": []}
     assert "No matching product/location" in result["graph_message"]
+
+
+def test_all_stock_rows_reconcile_with_movement_ledger_deltas():
+    data = load_sample_data()
+    ledger_totals: dict[tuple[str, str, str], int] = {}
+    for mv in data.movements:
+        key = (mv["business_id"], mv["item_id"], mv["location_id"])
+        delta = int(mv["quantity_delta"])
+        ledger_totals[key] = ledger_totals.get(key, 0) + delta
+        if mv["operation_type"] == "count":
+            assert int(mv["counted_quantity"]) - int(mv["previous_quantity"]) == delta
+
+    assert len(data.stock) == 60
+    for row in data.stock:
+        key = (row["business_id"], row["item_id"], row["location_id"])
+        on_hand = int(row["on_hand"])
+        threshold = int(row["low_stock_threshold"])
+        assert ledger_totals[key] == on_hand
+        assert (row["is_at_or_below_threshold"] == "true") == (on_hand <= threshold)
+
+
+def test_all_transfer_groups_balance_to_zero_within_single_business():
+    data = load_sample_data()
+    groups: dict[str, list[dict[str, str]]] = {}
+    for mv in data.movements:
+        tg = mv.get("transfer_group_id", "")
+        if tg:
+            groups.setdefault(tg, []).append(mv)
+
+    assert len(groups) == 6
+    for tg, rows in groups.items():
+        assert len(rows) == 2, f"Transfer {tg} must have 2 legs"
+        assert sum(int(r["quantity_delta"]) for r in rows) == 0
+        assert len({r["business_id"] for r in rows}) == 1
+        assert len({r["item_id"] for r in rows}) == 1
+        assert {r["operation_type"] for r in rows} == {"transfer_out", "transfer_in"}
+
+
+@pytest.mark.anyio
+async def test_duplicate_sku_across_tenants_remains_strictly_isolated(api_client):
+    harbor_lmp = await api_client.get("/api/stock/business-harbor-001", params={"search": "LMP-001"})
+    summit_lmp = await api_client.get("/api/stock/business-summit-001", params={"search": "LMP-001"})
+
+    assert harbor_lmp.status_code == summit_lmp.status_code == 200
+    assert {r["item_name"] for r in harbor_lmp.json()} == {"Desk Lamp"}
+    assert {r["item_name"] for r in summit_lmp.json()} == {"GaN Travel Charger 65W"}
+
+
+@pytest.mark.anyio
+async def test_summit_zero_stock_stockout_is_flagged_in_low_stock_api(api_client):
+    resp = await api_client.get("/api/low-stock/business-summit-001")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["bedrock_calls"] == 0
+    zero_rows = [r for r in body["results"] if r["item_id"] == "item-mon-001" and r["location_id"] == "location-kiosk-001"]
+    assert len(zero_rows) == 1
+    assert zero_rows[0]["on_hand"] == 0
+
+
+def test_summit_exact_threshold_items_are_flagged_at_or_below():
+    data = load_sample_data()
+    graph = build_knowledge_graph(data)
+    low_pairs = {(r["item_id"], r["location_id"]): r for r in get_low_stock(graph, "business-summit-001")}
+
+    assert low_pairs[("item-kbd-001", "location-kiosk-001")]["on_hand"] == 4
+    assert low_pairs[("item-kbd-001", "location-kiosk-001")]["threshold"] == 4
+    assert low_pairs[("item-mic-001", "location-downtown-001")]["on_hand"] == 4
+    assert low_pairs[("item-mic-001", "location-downtown-001")]["threshold"] == 4
+
+
+@pytest.mark.anyio
+async def test_summit_location_scoped_low_stock_filters_only_airport_kiosk(api_client):
+    resp = await api_client.get(
+        "/api/low-stock/business-summit-001",
+        params={"location_id": "location-kiosk-001"},
+    )
+    assert resp.status_code == 200
+    results = resp.json()["results"]
+    assert len(results) == 5
+    assert {r["location_id"] for r in results} == {"location-kiosk-001"}
+
+
+@pytest.mark.anyio
+async def test_summit_dock_multi_relation_graph_traversal(api_client):
+    resp = await api_client.get(
+        "/api/items/item-dock-001/related",
+        params={"business_id": "business-summit-001"},
+    )
+    assert resp.status_code == 200
+    rels = {(r["item_id"], r["relationship_type"]) for r in resp.json()["results"]}
+    assert rels == {("item-mon-001", "COMPATIBLE_WITH"), ("item-chg-001", "POWERED_BY")}
+
+
+@pytest.mark.anyio
+async def test_summit_graph_rag_resolves_audio_mic_and_xlr_cable(api_client):
+    resp = await api_client.post(
+        "/api/graph-rag/query",
+        json={
+            "business_id": "business-summit-001",
+            "query": "What is the stock of Podcast Condenser Mic at Downtown Store?",
+        },
+    )
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["bedrock_calls"] == 0
+    assert payload["stock_facts"][0]["on_hand"] == 4
+    assert {r["item_id"] for r in payload["related_items"]} == {"item-xlr-001"}
+
+
+@pytest.mark.anyio
+async def test_summit_rejects_foreign_northstar_and_harbor_queries(api_client):
+    r1 = await api_client.post(
+        "/api/graph-rag/query",
+        json={"business_id": "business-summit-001", "query": "What is the stock of Breakfast Tea 100 bags at Main Shop?"},
+    )
+    r2 = await api_client.post(
+        "/api/graph-rag/query",
+        json={"business_id": "business-summit-001", "query": "What is the stock of Indoor Fern at Harbor Showroom?"},
+    )
+    assert r1.json()["stock_facts"] == []
+    assert r2.json()["stock_facts"] == []

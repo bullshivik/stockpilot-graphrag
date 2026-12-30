@@ -13,3 +13,11 @@ item-vase-001,business-harbor-001,VAS-001,Ceramic Vase,Blue glazed ceramic vase,
 item-plant-001,business-harbor-001,PLT-001,Indoor Fern,Small indoor fern in nursery pot,Plants,true
 item-planter-001,business-harbor-001,POT-001,Ceramic Planter,Medium ceramic planter with drainage,Home Decor,true
 item-harbor-mug-001,business-harbor-001,MUG-001,Enamel Camp Mug,Blue enamel mug with handle,Drinkware,true
+item-dock-001,business-summit-001,DCK-001,USB-C Hub Dock,Dual-display 100W USB-C docking station,Connectivity,true
+item-kbd-001,business-summit-001,KBD-001,Mechanical Keyboard,Tactile wireless mechanical keyboard,Peripherals,true
+item-mse-001,business-summit-001,MSE-001,Ergonomic Wireless Mouse,Multi-device rechargeable mouse,Peripherals,true
+item-mon-001,business-summit-001,MON-001,4K Studio Monitor 27 in,Color-calibrated IPS 4K display,Displays,true
+item-arm-001,business-summit-001,ARM-001,Clamp Monitor Arm,Heavy-duty VESA desk mount arm,Displays,true
+item-mic-001,business-summit-001,MIC-001,Podcast Condenser Mic,Cardioid studio condenser microphone,Audio,true
+item-xlr-001,business-summit-001,XLR-001,Shielded XLR Cable 3 m,Braided low-noise microphone cable,Audio,true
+item-chg-001,business-summit-001,LMP-001,GaN Travel Charger 65W,Compact dual-port USB-C charger,Power,true

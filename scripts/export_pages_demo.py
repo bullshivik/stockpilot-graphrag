@@ -63,6 +63,8 @@ def main() -> None:
         "What is the stock of Desk Lamp at Harbor Showroom?",
         "What does the PRD require a count operation to record?",
         "How are sample item relationships represented?",
+        "Which items are low stock in Airport Kiosk?",
+        "Which items are compatible or powered with USB-C Hub Dock?",
     ]
 
     for biz in data.businesses:

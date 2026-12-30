@@ -54,3 +54,34 @@ movement-052,business-harbor-001,item-planter-001,location-showroom-001,-2,adjus
 movement-053,business-harbor-001,item-harbor-mug-001,location-warehouse-001,3,receipt,Enamel mug restock,user-harbor-staff-001,2026-10-15T10:00:00Z,,,
 movement-054,business-harbor-001,item-harbor-mug-001,location-warehouse-001,-1,transfer_out,Refresh showroom display,user-harbor-staff-001,2026-10-15T11:00:00Z,,,transfer-004
 movement-055,business-harbor-001,item-harbor-mug-001,location-showroom-001,1,transfer_in,Refresh showroom display,user-harbor-staff-001,2026-10-15T11:00:00Z,,,transfer-004
+movement-056,business-summit-001,item-dock-001,location-downtown-001,4,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:00:00Z,,,
+movement-057,business-summit-001,item-dock-001,location-depot-001,20,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:05:00Z,,,
+movement-058,business-summit-001,item-dock-001,location-kiosk-001,2,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:10:00Z,,,
+movement-059,business-summit-001,item-dock-001,location-depot-001,-2,transfer_out,Restock downtown,user-summit-staff-001,2026-10-16T10:00:00Z,,,transfer-005
+movement-060,business-summit-001,item-dock-001,location-downtown-001,2,transfer_in,Restock downtown,user-summit-staff-001,2026-10-16T10:00:00Z,,,transfer-005
+movement-061,business-summit-001,item-kbd-001,location-downtown-001,5,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:15:00Z,,,
+movement-062,business-summit-001,item-kbd-001,location-downtown-001,-2,count,Cycle count,user-summit-staff-001,2026-10-17T14:00:00Z,3,5,
+movement-063,business-summit-001,item-kbd-001,location-depot-001,14,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:20:00Z,,,
+movement-064,business-summit-001,item-kbd-001,location-kiosk-001,4,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:25:00Z,,,
+movement-065,business-summit-001,item-mse-001,location-downtown-001,11,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:30:00Z,,,
+movement-066,business-summit-001,item-mse-001,location-depot-001,16,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:35:00Z,,,
+movement-067,business-summit-001,item-mse-001,location-depot-001,6,receipt,Vendor shipment,user-summit-staff-001,2026-10-18T11:00:00Z,,,
+movement-068,business-summit-001,item-mse-001,location-kiosk-001,5,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:40:00Z,,,
+movement-069,business-summit-001,item-mon-001,location-downtown-001,2,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:45:00Z,,,
+movement-070,business-summit-001,item-mon-001,location-depot-001,9,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:50:00Z,,,
+movement-071,business-summit-001,item-mon-001,location-kiosk-001,1,opening_stock,Initial count,user-summit-owner-001,2026-10-02T09:55:00Z,,,
+movement-072,business-summit-001,item-mon-001,location-kiosk-001,-1,adjustment,Display unit damaged,user-summit-manager-001,2026-10-18T16:00:00Z,,,
+movement-073,business-summit-001,item-arm-001,location-downtown-001,5,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:00:00Z,,,
+movement-074,business-summit-001,item-arm-001,location-depot-001,12,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:05:00Z,,,
+movement-075,business-summit-001,item-arm-001,location-kiosk-001,1,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:10:00Z,,,
+movement-076,business-summit-001,item-mic-001,location-downtown-001,4,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:15:00Z,,,
+movement-077,business-summit-001,item-mic-001,location-depot-001,15,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:20:00Z,,,
+movement-078,business-summit-001,item-mic-001,location-kiosk-001,3,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:25:00Z,,,
+movement-079,business-summit-001,item-xlr-001,location-downtown-001,9,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:30:00Z,,,
+movement-080,business-summit-001,item-xlr-001,location-depot-001,25,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:35:00Z,,,
+movement-081,business-summit-001,item-xlr-001,location-kiosk-001,6,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:40:00Z,,,
+movement-082,business-summit-001,item-chg-001,location-downtown-001,7,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:45:00Z,,,
+movement-083,business-summit-001,item-chg-001,location-depot-001,22,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:50:00Z,,,
+movement-084,business-summit-001,item-chg-001,location-kiosk-001,2,opening_stock,Initial count,user-summit-owner-001,2026-10-02T10:55:00Z,,,
+movement-085,business-summit-001,item-chg-001,location-depot-001,-3,transfer_out,Airport kiosk restock,user-summit-staff-001,2026-10-19T09:30:00Z,,,transfer-006
+movement-086,business-summit-001,item-chg-001,location-kiosk-001,3,transfer_in,Airport kiosk restock,user-summit-staff-001,2026-10-19T09:30:00Z,,,transfer-006

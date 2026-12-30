@@ -25,18 +25,18 @@ This is a living build checklist. `Verified` means only that the stated evidence
 | Bedrock baseline runner | Default mode makes no AWS requests; invocation requires explicit `--invoke` and an SSO-configured profile. | Verified by dry run | Bedrock baseline script is prepared but not invoked. An actual run sends the PRD and synthetic CSVs as full context for each case; review the model, region, data path, and expected charges first. |
 | Product/location matching | An explicit product/location request without a same-tenant stock record returns no stock facts or graph path. | Verified for synthetic demo | Tests cover an absent stock relationship and a foreign-tenant location; UI shows a neutral no-match state instead of stale graph context. |
 | Local services | Docker services bind only to intended local interfaces and use non-default credentials. | Not reviewed | Docker Engine is available with about 7.6 GiB exposed memory; RAGFlow was not started because this is below its 16 GB recommended starting point. Check Compose binding and credentials before startup. |
-| AWS / Bedrock | Approved SSO/IAM access works without committed static credentials. | Not configured | Confirm the approved container credential path and `eu-north-1` model access. |
+| AWS / Bedrock | Approved SSO/IAM access works without committed static credentials. | Not configured | Confirm the approved container credential path and `us-east-1` model access. |
 | Data handling | Real customer data is not sent to RAGFlow, embeddings, or Bedrock without approval. | Pending | Keep synthetic data for the demo; document data classes, region, retention, and provider settings before pilot. |
 | LLM behavior | Retrieved content is treated as untrusted; model output cannot perform stock mutations. | Not implemented | Add prompt-injection tests; require application authorization and validation for any future write action. |
 | Secrets and logs | Tokens, credentials, and sensitive prompt content are excluded from source control and logs. | Not implemented | Review configuration, logging, and error paths; use approved secret handling. |
 | Dependencies | Python packages and container images are pinned and checked for known vulnerabilities. | Not implemented | Add dependency/container scanning and patch process before client pilot. LlamaIndex core is an optional dependency in the local spike; its larger transitive dependency set requires approved OSS/security review. Bedrock integration packages are not installed. |
-| Model/data path | All embedding and generation requests use approved Amazon Bedrock models and region. | Pending | Candidate GraphRAG plan uses Bedrock only; confirm embedding and Converse model entitlement in `eu-north-1`, SSO/IAM credential flow, and permitted document data classes before sending content. |
+| Model/data path | All embedding and generation requests use approved Amazon Bedrock models and region. | Pending | Candidate GraphRAG plan uses Bedrock only; confirm embedding and Converse model entitlement in `us-east-1`, SSO/IAM credential flow, and permitted document data classes before sending content. |
 
 ## Security Gates
 
 ### Before a Client Demo
 
-- Use synthetic data only unless the data owner and company security process approve otherwise.
+- Use synthetic data only unless the data owner and project security checklist approve otherwise.
 - Keep the app and RAGFlow local; do not expose ports to the network without an explicit need and review.
 - Do not commit AWS credentials, SSO cache files, API keys, or `.env` secrets.
 - Confirm which model provider and region receive prompts, retrieved passages, and telemetry.
@@ -51,7 +51,7 @@ This is a living build checklist. `Verified` means only that the stated evidence
 - Keep stock mutations deterministic, authorized, transactional, and auditable; the LLM must not be the authority for quantities or permissions.
 - Verify TLS in transit, encryption at rest, least-privilege AWS access, approved region/model access, and credential rotation or SSO expiry behavior.
 - Add automated access-control, tenant-isolation, input-validation, dependency, and recovery tests.
-- Complete a security review through the organization's approved process and document any required privacy/legal review for the selected jurisdiction.
+- Complete a security review through the standard security review process and document any required privacy/legal review for the selected jurisdiction.
 
 ## Compliance and Quality Checks
 
@@ -61,7 +61,7 @@ This is a living build checklist. `Verified` means only that the stated evidence
 | Data in transit and at rest protection | Required by PRD; not verified | Confirm local and eventual deployed configuration, including databases, backups, and providers. |
 | Auditability of stock changes | Required by PRD; not implemented | Preserve actor, timestamp, operation, reason, and immutable movement history. |
 | Data retention, export, deletion, and privacy | Open in PRD | Agree policies and target markets before any real business data is used. |
-| Jurisdiction-specific obligations | Unknown | Determine after target geography and data types are selected; obtain appropriate company review. |
+| Jurisdiction-specific obligations | Unknown | Determine after target geography and data types are selected; obtain appropriate legal/privacy review. |
 | WCAG 2.2 AA | Proposed in PRD; not tested | Confirm stakeholder target and test responsive workflows with accessibility checks. |
 | Availability, backup, and recovery objectives | Open in PRD | Set pilot expectations and verify backup restoration before launch. |
 | Performance and concurrency targets | Open in PRD | Agree expected data volumes and load profile, then measure. |

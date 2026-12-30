@@ -238,7 +238,7 @@ def main() -> int:
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "evaluation" / "results" / "graph-rag-v1-bedrock-baseline.json")
     parser.add_argument("--model-id", default=os.environ.get("BEDROCK_MODEL_ID"))
-    parser.add_argument("--region", default=os.environ.get("AWS_REGION", "eu-north-1"))
+    parser.add_argument("--region", default=os.environ.get("AWS_REGION", "us-east-1"))
     parser.add_argument("--profile", default=os.environ.get("AWS_PROFILE"))
     parser.add_argument("--max-tokens", type=int, default=600)
     parser.add_argument("--invoke", action="store_true", help="Make billable Bedrock calls; dry-run is the default.")

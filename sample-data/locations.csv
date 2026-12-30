@@ -4,3 +4,6 @@ location-stockroom-001,business-demo-001,Stock Room,true
 location-popup-001,business-demo-001,Weekend Pop-up,true
 location-showroom-001,business-harbor-001,Harbor Showroom,true
 location-warehouse-001,business-harbor-001,Harbor Warehouse,true
+location-downtown-001,business-summit-001,Downtown Store,true
+location-depot-001,business-summit-001,Central Depot,true
+location-kiosk-001,business-summit-001,Airport Kiosk,true

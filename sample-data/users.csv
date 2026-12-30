@@ -4,3 +4,6 @@ user-staff-001,business-demo-001,staff@stockpilot.example,Demo Stock Staff,staff
 user-manager-001,business-demo-001,manager@stockpilot.example,Demo Inventory Manager,manager,true
 user-harbor-owner-001,business-harbor-001,owner@harbor.example,Harbor Demo Owner,owner,true
 user-harbor-staff-001,business-harbor-001,staff@harbor.example,Harbor Demo Staff,staff,true
+user-summit-owner-001,business-summit-001,owner@summit.example,Summit Demo Owner,owner,true
+user-summit-manager-001,business-summit-001,manager@summit.example,Summit Ops Manager,manager,true
+user-summit-staff-001,business-summit-001,staff@summit.example,Summit Stock Associate,staff,true

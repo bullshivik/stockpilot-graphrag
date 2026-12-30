@@ -17,7 +17,7 @@
 - **Hybrid LlamaIndex GraphRAG + Lexical Document Evidence:** Projects validated `NetworkX` entity/stock/movement graphs into a `LlamaIndex` graph store alongside section-chunked policy documents, returning cited facts, related entities, and highlighted SVG neighborhood subgraphs.
 - **Strict Multi-Tenant Boundary Enforcement:** Every node, edge, SKU, warehouse location, and movement event is validated and scoped by `business_id`?preventing cross-workspace entity resolution even under adversarial prompts.
 - **Real-Time SSE Retrieval Telemetry:** Streams step-by-step retrieval progress (`graph_store` -> `documents` -> `entities` -> `stock` -> `relationships`) to an animated browser pipeline inspector.
-- **Built-In 15-Case Automated GraphRAG Evaluation Suite:** Includes a reproducible evaluation harness (`scripts/evaluate_graph_rag.py`) and `21` `pytest` unit/integration tests verifying tenant isolation, graph traversal, and cited retrieval.
+- **Built-In 22-Case Automated GraphRAG Evaluation Suite:** Includes a reproducible evaluation harness (`scripts/evaluate_graph_rag.py`) and `30` `pytest` unit/integration tests verifying tenant isolation, graph traversal, and cited retrieval.
 
 ---
 
@@ -37,10 +37,10 @@ python -m venv .venv
 # Windows: .\.venv\Scripts\Activate.ps1   |   macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev,graphrag]"
 
-# Run the 21-test suite
+# Run the 30-test suite
 pytest -v
 
-# Run the 15-case GraphRAG benchmark suite
+# Run the 22-case GraphRAG benchmark suite
 python scripts/evaluate_graph_rag.py --output evaluation/results/graph-rag-v1-local.json
 
 # Start the FastAPI server at http://127.0.0.1:8000 (OpenAPI docs at /docs)
@@ -64,6 +64,6 @@ docker run --rm -p 7860:7860 stockpilot-graphrag
 - `src/stockpilot/graph_rag.py` & `documents.py` ? Hybrid entity-linking, graph neighborhood extraction, and cited document chunking
 - `src/stockpilot/static/` ? Zero-build vanilla JS/CSS/SVG multi-view browser client
 - `docs/` ? Pre-compiled interactive browser demo auto-deployed to GitHub Pages
-- `tests/test_graph.py` ? `21` automated unit, API, and tenant-isolation tests
-- `evaluation/` & `scripts/` ? Versioned `15`-case GraphRAG evaluation benchmark and optional AWS Bedrock baseline comparator
+- `tests/test_graph.py` ? `30` automated unit, API, and tenant-isolation tests
+- `evaluation/` & `scripts/` ? Versioned `22`-case GraphRAG evaluation benchmark and optional AWS Bedrock baseline comparator
 - `sample-data/` ? Synthetic multi-tenant retail & showroom inventory datasets

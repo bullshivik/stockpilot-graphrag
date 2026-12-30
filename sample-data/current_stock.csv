@@ -35,3 +35,27 @@ business-harbor-001,item-planter-001,POT-001,Ceramic Planter,location-showroom-0
 business-harbor-001,item-planter-001,POT-001,Ceramic Planter,location-warehouse-001,Harbor Warehouse,10,6,false
 business-harbor-001,item-harbor-mug-001,MUG-001,Enamel Camp Mug,location-showroom-001,Harbor Showroom,8,5,false
 business-harbor-001,item-harbor-mug-001,MUG-001,Enamel Camp Mug,location-warehouse-001,Harbor Warehouse,7,6,false
+business-summit-001,item-dock-001,DCK-001,USB-C Hub Dock,location-downtown-001,Downtown Store,6,5,false
+business-summit-001,item-dock-001,DCK-001,USB-C Hub Dock,location-depot-001,Central Depot,18,8,false
+business-summit-001,item-dock-001,DCK-001,USB-C Hub Dock,location-kiosk-001,Airport Kiosk,2,4,true
+business-summit-001,item-kbd-001,KBD-001,Mechanical Keyboard,location-downtown-001,Downtown Store,3,5,true
+business-summit-001,item-kbd-001,KBD-001,Mechanical Keyboard,location-depot-001,Central Depot,14,6,false
+business-summit-001,item-kbd-001,KBD-001,Mechanical Keyboard,location-kiosk-001,Airport Kiosk,4,4,true
+business-summit-001,item-mse-001,MSE-001,Ergonomic Wireless Mouse,location-downtown-001,Downtown Store,11,6,false
+business-summit-001,item-mse-001,MSE-001,Ergonomic Wireless Mouse,location-depot-001,Central Depot,22,8,false
+business-summit-001,item-mse-001,MSE-001,Ergonomic Wireless Mouse,location-kiosk-001,Airport Kiosk,5,4,false
+business-summit-001,item-mon-001,MON-001,4K Studio Monitor 27 in,location-downtown-001,Downtown Store,2,3,true
+business-summit-001,item-mon-001,MON-001,4K Studio Monitor 27 in,location-depot-001,Central Depot,9,4,false
+business-summit-001,item-mon-001,MON-001,4K Studio Monitor 27 in,location-kiosk-001,Airport Kiosk,0,2,true
+business-summit-001,item-arm-001,ARM-001,Clamp Monitor Arm,location-downtown-001,Downtown Store,5,3,false
+business-summit-001,item-arm-001,ARM-001,Clamp Monitor Arm,location-depot-001,Central Depot,12,5,false
+business-summit-001,item-arm-001,ARM-001,Clamp Monitor Arm,location-kiosk-001,Airport Kiosk,1,2,true
+business-summit-001,item-mic-001,MIC-001,Podcast Condenser Mic,location-downtown-001,Downtown Store,4,4,true
+business-summit-001,item-mic-001,MIC-001,Podcast Condenser Mic,location-depot-001,Central Depot,15,6,false
+business-summit-001,item-mic-001,MIC-001,Podcast Condenser Mic,location-kiosk-001,Airport Kiosk,3,2,false
+business-summit-001,item-xlr-001,XLR-001,Shielded XLR Cable 3 m,location-downtown-001,Downtown Store,9,6,false
+business-summit-001,item-xlr-001,XLR-001,Shielded XLR Cable 3 m,location-depot-001,Central Depot,25,10,false
+business-summit-001,item-xlr-001,XLR-001,Shielded XLR Cable 3 m,location-kiosk-001,Airport Kiosk,6,5,false
+business-summit-001,item-chg-001,LMP-001,GaN Travel Charger 65W,location-downtown-001,Downtown Store,7,6,false
+business-summit-001,item-chg-001,LMP-001,GaN Travel Charger 65W,location-depot-001,Central Depot,19,8,false
+business-summit-001,item-chg-001,LMP-001,GaN Travel Charger 65W,location-kiosk-001,Airport Kiosk,5,6,true

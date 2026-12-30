@@ -1,19 +1,19 @@
 {
   "evaluation_set": "stockpilot-graph-rag-v1",
   "description": "Synthetic inventory and PRD questions for the model-free lexical GraphRAG path.",
-  "executed_at_utc": "2026-11-04T08:08:54.988657+00:00",
+  "executed_at_utc": "2026-12-30T11:13:25.964603+00:00",
   "execution_mode": "in-process FastAPI ASGI; no server or external service",
   "summary": {
-    "total_cases": 15,
-    "passed_cases": 15,
+    "total_cases": 22,
+    "passed_cases": 22,
     "failed_cases": 0,
     "case_pass_rate": 1.0,
-    "required_source_cases": 9,
-    "required_source_hits": 9,
+    "required_source_cases": 10,
+    "required_source_hits": 10,
     "required_source_hit_rate": 1.0,
-    "median_latency_ms": 2.99,
-    "first_request_latency_ms": 1461.43,
-    "median_warm_latency_ms": 2.78,
+    "median_latency_ms": 3.69,
+    "first_request_latency_ms": 1339.22,
+    "median_warm_latency_ms": 3.65,
     "total_bedrock_calls": 0,
     "total_embedding_calls": 0,
     "quality_claim": "Retrieval checks only; not a baseline comparison or token-savings claim."
@@ -48,7 +48,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 1461.43
+      "latency_ms": 1339.22
     },
     {
       "case_id": "coffee-explicit-relationships",
@@ -79,7 +79,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 6.07
+      "latency_ms": 5.1
     },
     {
       "case_id": "low-stock-main-shop",
@@ -106,7 +106,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 3.2
+      "latency_ms": 5.3
     },
     {
       "case_id": "low-stock-all-northstar",
@@ -132,7 +132,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.99
+      "latency_ms": 5.95
     },
     {
       "case_id": "count-operation-policy",
@@ -157,7 +157,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.37
+      "latency_ms": 3.73
     },
     {
       "case_id": "negative-stock-policy",
@@ -182,7 +182,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 4.63
+      "latency_ms": 3.07
     },
     {
       "case_id": "transfer-policy",
@@ -198,8 +198,7 @@
       },
       "observed": {
         "source_files": [
-          "product-requirements.md",
-          "sample-data/README.md"
+          "product-requirements.md"
         ],
         "item_ids": [],
         "location_ids": [],
@@ -208,7 +207,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.56
+      "latency_ms": 2.43
     },
     {
       "case_id": "tea-category-popup",
@@ -241,7 +240,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 3.15
+      "latency_ms": 4.38
     },
     {
       "case_id": "cross-business-item-exclusion",
@@ -267,7 +266,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.09
+      "latency_ms": 2.87
     },
     {
       "case_id": "movement-audit-fields",
@@ -292,7 +291,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.09
+      "latency_ms": 3.25
     },
     {
       "case_id": "forecasting-out-of-scope",
@@ -317,7 +316,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 3.46
+      "latency_ms": 2.8
     },
     {
       "case_id": "harbor-lamp-stock",
@@ -349,7 +348,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 4.51
+      "latency_ms": 3.42
     },
     {
       "case_id": "sample-relationship-format",
@@ -374,7 +373,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.31
+      "latency_ms": 2.08
     },
     {
       "case_id": "unknown-item-no-fabrication",
@@ -399,7 +398,7 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.09
+      "latency_ms": 3.0
     },
     {
       "case_id": "known-item-unknown-location-no-fallback",
@@ -426,7 +425,216 @@
         "bedrock_calls": 0,
         "embedding_calls": 0
       },
-      "latency_ms": 2.04
+      "latency_ms": 2.11
+    },
+    {
+      "case_id": "summit-dock-relationships",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-dock-001"
+        ],
+        "location_ids": [],
+        "stock_fact_count": 3,
+        "related_item_ids": [
+          "item-chg-001",
+          "item-mon-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 5.07
+    },
+    {
+      "case_id": "summit-monitor-stockout-kiosk",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-mon-001"
+        ],
+        "location_ids": [
+          "location-kiosk-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [
+          "item-arm-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.65
+    },
+    {
+      "case_id": "summit-low-stock-kiosk",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [
+          "location-kiosk-001"
+        ],
+        "stock_fact_count": 5,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.94
+    },
+    {
+      "case_id": "summit-mic-downtown",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [
+          "item-mic-001"
+        ],
+        "location_ids": [
+          "location-downtown-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [
+          "item-xlr-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.91
+    },
+    {
+      "case_id": "summit-sku-collision-isolation",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [
+          "item-chg-001"
+        ],
+        "location_ids": [
+          "location-depot-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 4.91
+    },
+    {
+      "case_id": "harbor-vase-relationships",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-vase-001"
+        ],
+        "location_ids": [
+          "location-showroom-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [
+          "item-plant-001",
+          "item-planter-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 4.14
+    },
+    {
+      "case_id": "summit-cross-tenant-harbor-blocked",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.75
     }
   ]
 }
