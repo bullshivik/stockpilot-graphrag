@@ -1,0 +1,1 @@
+"""StockPilot local prototype."""

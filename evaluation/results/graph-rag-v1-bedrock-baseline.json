@@ -1,0 +1,65 @@
+{
+  "evaluation_set": "stockpilot-graph-rag-v1",
+  "mode": "dry_run",
+  "executed_at_utc": "2026-11-04T08:15:49.468580+00:00",
+  "total_cases": 15,
+  "model_calls": 0,
+  "model_invocations_enabled": false,
+  "context_files": [
+    {
+      "path": "product-requirements.md",
+      "characters": 19113
+    },
+    {
+      "path": "sample-data/README.md",
+      "characters": 2762
+    },
+    {
+      "path": "sample-data/businesses.csv",
+      "characters": 108
+    },
+    {
+      "path": "sample-data/users.csv",
+      "characters": 501
+    },
+    {
+      "path": "sample-data/locations.csv",
+      "characters": 340
+    },
+    {
+      "path": "sample-data/items.csv",
+      "characters": 1520
+    },
+    {
+      "path": "sample-data/item_relationships.csv",
+      "characters": 690
+    },
+    {
+      "path": "sample-data/stock_movements.csv",
+      "characters": 8002
+    },
+    {
+      "path": "sample-data/current_stock.csv",
+      "characters": 3899
+    }
+  ],
+  "context_characters": 37416,
+  "prompt_characters_per_case": [
+    38453,
+    38428,
+    38407,
+    38410,
+    38422,
+    38427,
+    38440,
+    38401,
+    38408,
+    38418,
+    38410,
+    38420,
+    38414,
+    38427,
+    38415
+  ],
+  "note": "No credentials were read and no AWS requests were made. Character counts are not token counts."
+}

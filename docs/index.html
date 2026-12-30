@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183b34">
+    <title>StockPilot | Inventory Knowledge Graph & GraphRAG Demo</title>
+    <link rel="stylesheet" href="./app.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="StockPilot home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>StockPilot</span>
+      </a>
+      <div class="topbar-controls">
+        <span class="local-badge"><span class="status-dot"></span>LIVE INTERACTIVE DEMO</span>
+        <label class="business-picker" for="business-select">Workspace
+          <select id="business-select" aria-label="Select business workspace"></select>
+        </label>
+      </div>
+    </header>
+
+    <div class="app-shell" id="top">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-link is-active" href="#overview" aria-current="page">Overview</a>
+          <a class="nav-link" href="#inventory">Stock register</a>
+          <a class="nav-link" href="#knowledge-graph">Knowledge graph</a>
+          <a class="nav-link" href="#routing">LLM routing</a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="system-state">
+          <div class="sidebar-label">PROTOTYPE STATUS</div>
+          <div class="state-row"><span class="state-indicator is-ready"></span>CSV data loaded</div>
+          <div class="state-row"><span class="state-indicator is-ready"></span>Knowledge graph active</div>
+          <div class="state-row"><span class="state-indicator is-pending"></span>GraphRAG add-on optional</div>
+          <div class="state-row"><span class="state-indicator is-pending"></span>Bedrock not connected</div>
+        </div>
+        <p class="sidebar-footnote">Synthetic sample records only. Not for operational stock control.</p>
+      </aside>
+
+      <main class="main-content">
+        <section class="page-view" id="overview" data-page-view="overview" tabindex="-1" aria-labelledby="overview-title">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow">INVENTORY INTELLIGENCE <span>/</span> <span id="workspace-name">Loading workspace</span></p>
+              <h1 id="overview-title">Stock overview</h1>
+              <p class="heading-copy">A graph-backed view of stock, locations, and movement relationships.</p>
+            </div>
+            <div class="data-stamp"><span class="stamp-label">DATA SOURCE</span><strong>Validated CSV sample</strong></div>
+          </section>
+
+          <section class="metric-grid" aria-label="Inventory summary">
+            <article class="metric metric-primary">
+              <span class="metric-label">Catalog items</span>
+              <strong id="item-count">--</strong>
+              <span class="metric-note">active sample records</span>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Locations</span>
+              <strong id="location-count">--</strong>
+              <span class="metric-note">in this workspace</span>
+            </article>
+            <article class="metric metric-alert">
+              <span class="metric-label">At or below threshold</span>
+              <strong id="low-stock-count">--</strong>
+              <span class="metric-note">item and location pairs</span>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Movement records</span>
+              <strong id="movement-count">--</strong>
+              <span class="metric-note">traceable sample events</span>
+            </article>
+          </section>
+
+          <section class="panel overview-watch" aria-labelledby="overview-watch-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">REPLENISHMENT WATCH</p>
+                <h2 id="overview-watch-title">At or below threshold</h2>
+              </div>
+              <span class="record-count" id="overview-low-stock-count">-- records</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Item</th><th scope="col">Location</th><th scope="col">On hand</th><th scope="col">Threshold</th></tr></thead>
+                <tbody id="overview-low-stock-rows"><tr><td class="empty-state" colspan="4">Loading low-stock records...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span>Derived from the selected workspace's stock thresholds</span>
+              <button class="text-button" id="review-low-stock" type="button">Review all low stock</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" id="inventory" data-page-view="inventory" tabindex="-1" aria-labelledby="inventory-page-title" hidden>
+          <div class="view-heading">
+            <p class="eyebrow">INVENTORY</p>
+            <h1 id="inventory-page-title">Stock register</h1>
+            <p class="heading-copy">Search on-hand quantities and threshold status by item and location.</p>
+          </div>
+          <section class="panel inventory-panel" aria-labelledby="inventory-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ON-HAND BY LOCATION</p>
+                <h2 id="inventory-title">Stock register</h2>
+              </div>
+              <span class="record-count" id="record-count">-- records</span>
+            </div>
+            <form class="search-row" id="search-form">
+              <label class="search-field" for="stock-search">
+                <span class="sr-only">Search by item, SKU, or location</span>
+                <input id="stock-search" type="search" maxlength="80" placeholder="Search item, SKU, or location">
+              </label>
+              <button class="button button-secondary" type="submit">Search</button>
+              <button class="button button-quiet" id="low-stock-filter" type="button">Show low stock</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Item</th><th scope="col">Location</th><th scope="col">On hand</th><th scope="col">Threshold</th><th scope="col">Status</th></tr></thead>
+                <tbody id="stock-rows"><tr><td class="empty-state" colspan="5">Loading sample stock...</td></tr></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="table-message" aria-live="polite">Showing all locations</span>
+              <button class="text-button" id="reset-stock" type="button">Reset view</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="page-view" id="knowledge-graph" data-page-view="knowledge-graph" tabindex="-1" aria-labelledby="graph-page-title" hidden>
+          <div class="view-heading">
+            <p class="eyebrow">RELATIONSHIP EXPLORER</p>
+            <h1 id="graph-page-title">Knowledge graph</h1>
+            <p class="heading-copy">Inspect connected catalog, stock, location, and movement entities.</p>
+          </div>
+          <section class="panel graph-panel" aria-labelledby="graph-title">
+            <div class="panel-heading graph-heading">
+              <div>
+                <p class="eyebrow">GRAPH CENTER</p>
+                <h2 id="graph-title">Choose an item to explore</h2>
+              </div>
+              <label class="item-picker" for="item-select"><span class="sr-only">Choose graph center item</span>
+                <select id="item-select"></select>
+              </label>
+            </div>
+            <p class="panel-copy">The selector chooses the graph's center item; connected categories, stock, locations, movements, and item links appear around it.</p>
+            <form class="graph-rag-form" id="graph-rag-form">
+              <label for="graph-rag-prompt">Example question</label>
+              <select id="graph-rag-prompt">
+                <option value="">Choose a prompt to preload...</option>
+                <option data-business-id="business-demo-001" value="What is the stock of Breakfast Tea 100 bags at Main Shop and its low-stock threshold?">Northstar: Breakfast Tea at Main Shop</option>
+                <option data-business-id="business-demo-001" value="Which items are low stock in Main Shop?">Northstar: low stock in Main Shop</option>
+                <option data-business-id="business-demo-001" value="Which items are explicitly used with Whole Bean Coffee 1 kg?">Northstar: coffee relationships</option>
+                <option data-business-id="business-harbor-001" value="What is the stock of Desk Lamp at Harbor Showroom?">Harbor: Desk Lamp at Showroom</option>
+                <option value="What does the PRD require a count operation to record?">PRD: count operation policy</option>
+                <option value="How are sample item relationships represented?">Sample data: relationship format</option>
+              </select>
+              <label for="graph-rag-query">Document and graph lookup</label>
+              <div class="graph-rag-query-row">
+                <input id="graph-rag-query" type="search" minlength="3" maxlength="400" required placeholder="What is the stock of Breakfast Tea at Main Shop?">
+                <button class="button button-primary" type="submit">Retrieve evidence</button>
+              </div>
+              <span>Local keyword retrieval and graph traversal; no model calls.</span>
+            </form>
+            <div class="graph-rag-results" id="graph-rag-results" aria-live="polite" hidden></div>
+              <section class="pipeline-panel" id="pipeline-panel" aria-label="Retrieval pipeline progress" hidden>
+                <div class="pipeline-heading">
+                  <div>
+                    <p class="eyebrow">PIPELINE PROGRESS</p>
+                    <strong id="pipeline-status">Waiting for a question</strong>
+                  </div>
+                  <span class="pipeline-percent" id="pipeline-percent">0%</span>
+                </div>
+                <progress id="pipeline-progress" max="100" value="0" aria-label="GraphRAG pipeline progress">0%</progress>
+                <span class="pipeline-pacing-note">Live stage updates; progress bar paced for demo readability.</span>
+                <ol class="pipeline-steps" id="pipeline-steps"></ol>
+                <div class="pipeline-model">
+                  <span class="pipeline-model-label">LLM activity</span>
+                  <strong id="pipeline-model-status">Not invoked on the current evidence-only path.</strong>
+                  <ol class="pipeline-model-operations" id="pipeline-model-operations" hidden></ol>
+                </div>
+              </section>
+            <div class="graph-frame">
+              <svg id="graph-canvas" viewBox="0 0 1280 520" role="img" aria-label="Knowledge graph neighborhood for selected item">
+                <text x="640" y="260" text-anchor="middle" class="graph-placeholder">Loading graph...</text>
+              </svg>
+            </div>
+            <div class="graph-legend" aria-label="Graph node types">
+              <span><i class="legend-swatch item-swatch"></i>Item</span>
+              <span><i class="legend-swatch stock-swatch"></i>Stock</span>
+              <span><i class="legend-swatch location-swatch"></i>Location</span>
+              <span><i class="legend-swatch history-swatch"></i>Movement</span>
+            </div>
+            <div class="graph-actions">
+              <button class="button button-primary" id="related-query" type="button">Trace related items</button>
+              <span id="graph-message" aria-live="polite">Select an item to inspect its graph neighborhood.</span>
+            </div>
+            <div class="related-results" id="related-results" hidden></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="routing" data-page-view="routing" tabindex="-1" aria-labelledby="routing-page-title" hidden>
+          <div class="view-heading">
+            <p class="eyebrow">MODEL USAGE</p>
+            <h1 id="routing-page-title">LLM routing</h1>
+            <p class="heading-copy">Inspect which requests use deterministic code, retrieval, embeddings, or Bedrock generation.</p>
+          </div>
+          <section class="panel route-panel" aria-labelledby="route-title">
+            <div class="route-title-row">
+              <div>
+                <p class="eyebrow">REQUEST TRACE</p>
+                <h2 id="route-title">Current request path</h2>
+              </div>
+              <span class="route-tag">DETERMINISTIC DEMO</span>
+            </div>
+            <p class="route-copy" id="route-copy">Choose a stock or relationship query to see how the request is answered.</p>
+            <div class="route-steps" id="route-steps" aria-live="polite">
+              <span class="route-step">Question</span><span class="route-arrow">›</span>
+              <span class="route-step">Application code + graph</span><span class="route-arrow">›</span>
+              <span class="route-step">Structured result</span>
+            </div>
+            <div class="route-metrics">
+              <div><span>Bedrock calls</span><strong id="bedrock-calls">0</strong></div>
+              <div><span>Embedding calls</span><strong id="embedding-calls">0</strong></div>
+              <div><span>Answer mode</span><strong id="answer-mode">Not queried</strong></div>
+            </div>
+            <p class="route-disclaimer">Document matching is local and lexical. Bedrock embeddings and answer generation are not connected.</p>
+          </section>
+        </section>
+        <footer class="page-footer">StockPilot local prototype <span>·</span> synthetic data <span>·</span> read-only demo</footer>
+      </main>
+    </div>
+    <script src="./pages-shim.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

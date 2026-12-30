@@ -1,0 +1,432 @@
+{
+  "evaluation_set": "stockpilot-graph-rag-v1",
+  "description": "Synthetic inventory and PRD questions for the model-free lexical GraphRAG path.",
+  "executed_at_utc": "2026-11-04T08:08:54.988657+00:00",
+  "execution_mode": "in-process FastAPI ASGI; no server or external service",
+  "summary": {
+    "total_cases": 15,
+    "passed_cases": 15,
+    "failed_cases": 0,
+    "case_pass_rate": 1.0,
+    "required_source_cases": 9,
+    "required_source_hits": 9,
+    "required_source_hit_rate": 1.0,
+    "median_latency_ms": 2.99,
+    "first_request_latency_ms": 1461.43,
+    "median_warm_latency_ms": 2.78,
+    "total_bedrock_calls": 0,
+    "total_embedding_calls": 0,
+    "quality_claim": "Retrieval checks only; not a baseline comparison or token-savings claim."
+  },
+  "cases": [
+    {
+      "case_id": "stock-tea-main-shop",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [
+          "item-tea-001"
+        ],
+        "location_ids": [
+          "location-shop-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [
+          "item-tea-002"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 1461.43
+    },
+    {
+      "case_id": "coffee-explicit-relationships",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-coffee-001"
+        ],
+        "location_ids": [],
+        "stock_fact_count": 3,
+        "related_item_ids": [
+          "item-filter-001",
+          "item-grinder-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 6.07
+    },
+    {
+      "case_id": "low-stock-main-shop",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [
+          "location-shop-001"
+        ],
+        "stock_fact_count": 3,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.2
+    },
+    {
+      "case_id": "low-stock-all-northstar",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 10,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.99
+    },
+    {
+      "case_id": "count-operation-policy",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.37
+    },
+    {
+      "case_id": "negative-stock-policy",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 4.63
+    },
+    {
+      "case_id": "transfer-policy",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.56
+    },
+    {
+      "case_id": "tea-category-popup",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-tea-001",
+          "item-tea-002"
+        ],
+        "location_ids": [
+          "location-popup-001"
+        ],
+        "stock_fact_count": 2,
+        "related_item_ids": [
+          "item-tea-002"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.15
+    },
+    {
+      "case_id": "cross-business-item-exclusion",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.09
+    },
+    {
+      "case_id": "movement-audit-fields",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.09
+    },
+    {
+      "case_id": "forecasting-out-of-scope",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 3.46
+    },
+    {
+      "case_id": "harbor-lamp-stock",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md",
+          "sample-data/README.md"
+        ],
+        "item_ids": [
+          "item-lamp-001"
+        ],
+        "location_ids": [
+          "location-showroom-001"
+        ],
+        "stock_fact_count": 1,
+        "related_item_ids": [
+          "item-bulb-001"
+        ],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 4.51
+    },
+    {
+      "case_id": "sample-relationship-format",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "sample-data/README.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.31
+    },
+    {
+      "case_id": "unknown-item-no-fabrication",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.09
+    },
+    {
+      "case_id": "known-item-unknown-location-no-fallback",
+      "passed": true,
+      "checks": {
+        "item_resolution": true,
+        "location_resolution": true,
+        "stock_facts": true,
+        "related_items": true,
+        "required_sources": true,
+        "zero_embedding_calls": true,
+        "zero_bedrock_calls": true
+      },
+      "observed": {
+        "source_files": [
+          "product-requirements.md"
+        ],
+        "item_ids": [
+          "item-lamp-001"
+        ],
+        "location_ids": [],
+        "stock_fact_count": 0,
+        "related_item_ids": [],
+        "bedrock_calls": 0,
+        "embedding_calls": 0
+      },
+      "latency_ms": 2.04
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+user_id,business_id,email,display_name,role,is_active
+user-owner-001,business-demo-001,owner@stockpilot.example,Demo Owner,owner,true
+user-staff-001,business-demo-001,staff@stockpilot.example,Demo Stock Staff,staff,true
+user-manager-001,business-demo-001,manager@stockpilot.example,Demo Inventory Manager,manager,true
+user-harbor-owner-001,business-harbor-001,owner@harbor.example,Harbor Demo Owner,owner,true
+user-harbor-staff-001,business-harbor-001,staff@harbor.example,Harbor Demo Staff,staff,true

@@ -1,0 +1,37 @@
+business_id,item_id,sku,item_name,location_id,location_name,on_hand,low_stock_threshold,is_at_or_below_threshold
+business-demo-001,item-coffee-001,COF-001,Whole Bean Coffee 1 kg,location-shop-001,Main Shop,17,8,false
+business-demo-001,item-coffee-001,COF-001,Whole Bean Coffee 1 kg,location-stockroom-001,Stock Room,35,10,false
+business-demo-001,item-coffee-001,COF-001,Whole Bean Coffee 1 kg,location-popup-001,Weekend Pop-up,4,5,true
+business-demo-001,item-tea-001,TEA-001,Breakfast Tea 100 bags,location-shop-001,Main Shop,6,7,true
+business-demo-001,item-tea-001,TEA-001,Breakfast Tea 100 bags,location-stockroom-001,Stock Room,20,10,false
+business-demo-001,item-tea-001,TEA-001,Breakfast Tea 100 bags,location-popup-001,Weekend Pop-up,2,4,true
+business-demo-001,item-mug-001,MUG-001,Ceramic Mug 350 ml,location-shop-001,Main Shop,18,6,false
+business-demo-001,item-mug-001,MUG-001,Ceramic Mug 350 ml,location-stockroom-001,Stock Room,5,4,false
+business-demo-001,item-mug-001,MUG-001,Ceramic Mug 350 ml,location-popup-001,Weekend Pop-up,3,4,true
+business-demo-001,item-filter-001,FIL-001,Paper Filters 100 pack,location-shop-001,Main Shop,10,8,false
+business-demo-001,item-filter-001,FIL-001,Paper Filters 100 pack,location-stockroom-001,Stock Room,25,12,false
+business-demo-001,item-filter-001,FIL-001,Paper Filters 100 pack,location-popup-001,Weekend Pop-up,8,6,false
+business-demo-001,item-coffee-002,COF-002,Decaf Coffee Beans 500 g,location-shop-001,Main Shop,13,8,false
+business-demo-001,item-coffee-002,COF-002,Decaf Coffee Beans 500 g,location-stockroom-001,Stock Room,20,10,false
+business-demo-001,item-coffee-002,COF-002,Decaf Coffee Beans 500 g,location-popup-001,Weekend Pop-up,3,4,true
+business-demo-001,item-tea-002,TEA-002,Green Tea 50 bags,location-shop-001,Main Shop,9,8,false
+business-demo-001,item-tea-002,TEA-002,Green Tea 50 bags,location-stockroom-001,Stock Room,15,10,false
+business-demo-001,item-tea-002,TEA-002,Green Tea 50 bags,location-popup-001,Weekend Pop-up,4,4,true
+business-demo-001,item-mug-002,MUG-002,Travel Mug 450 ml,location-shop-001,Main Shop,6,7,true
+business-demo-001,item-mug-002,MUG-002,Travel Mug 450 ml,location-stockroom-001,Stock Room,10,8,false
+business-demo-001,item-mug-002,MUG-002,Travel Mug 450 ml,location-popup-001,Weekend Pop-up,2,2,true
+business-demo-001,item-grinder-001,GRN-001,Hand Coffee Grinder,location-shop-001,Main Shop,3,4,true
+business-demo-001,item-grinder-001,GRN-001,Hand Coffee Grinder,location-stockroom-001,Stock Room,6,5,false
+business-demo-001,item-grinder-001,GRN-001,Hand Coffee Grinder,location-popup-001,Weekend Pop-up,3,3,true
+business-harbor-001,item-lamp-001,LMP-001,Desk Lamp,location-showroom-001,Harbor Showroom,5,4,false
+business-harbor-001,item-lamp-001,LMP-001,Desk Lamp,location-warehouse-001,Harbor Warehouse,16,8,false
+business-harbor-001,item-bulb-001,BUL-001,Warm LED Bulb 2 pack,location-showroom-001,Harbor Showroom,13,8,false
+business-harbor-001,item-bulb-001,BUL-001,Warm LED Bulb 2 pack,location-warehouse-001,Harbor Warehouse,17,10,false
+business-harbor-001,item-vase-001,VAS-001,Ceramic Vase,location-showroom-001,Harbor Showroom,7,5,false
+business-harbor-001,item-vase-001,VAS-001,Ceramic Vase,location-warehouse-001,Harbor Warehouse,6,5,false
+business-harbor-001,item-plant-001,PLT-001,Indoor Fern,location-showroom-001,Harbor Showroom,4,3,false
+business-harbor-001,item-plant-001,PLT-001,Indoor Fern,location-warehouse-001,Harbor Warehouse,9,5,false
+business-harbor-001,item-planter-001,POT-001,Ceramic Planter,location-showroom-001,Harbor Showroom,4,5,true
+business-harbor-001,item-planter-001,POT-001,Ceramic Planter,location-warehouse-001,Harbor Warehouse,10,6,false
+business-harbor-001,item-harbor-mug-001,MUG-001,Enamel Camp Mug,location-showroom-001,Harbor Showroom,8,5,false
+business-harbor-001,item-harbor-mug-001,MUG-001,Enamel Camp Mug,location-warehouse-001,Harbor Warehouse,7,6,false

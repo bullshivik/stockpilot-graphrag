@@ -1,0 +1,6 @@
+location_id,business_id,location_name,is_active
+location-shop-001,business-demo-001,Main Shop,true
+location-stockroom-001,business-demo-001,Stock Room,true
+location-popup-001,business-demo-001,Weekend Pop-up,true
+location-showroom-001,business-harbor-001,Harbor Showroom,true
+location-warehouse-001,business-harbor-001,Harbor Warehouse,true

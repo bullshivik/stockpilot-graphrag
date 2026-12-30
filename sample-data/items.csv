@@ -1,0 +1,15 @@
+item_id,business_id,sku,item_name,description,category,is_active
+item-coffee-001,business-demo-001,COF-001,Whole Bean Coffee 1 kg,House blend whole bean coffee,Coffee,true
+item-tea-001,business-demo-001,TEA-001,Breakfast Tea 100 bags,Black tea bags,Tea,true
+item-mug-001,business-demo-001,MUG-001,Ceramic Mug 350 ml,White ceramic mug,Drinkware,true
+item-filter-001,business-demo-001,FIL-001,Paper Filters 100 pack,Size 02 paper coffee filters,Coffee Accessories,true
+item-coffee-002,business-demo-001,COF-002,Decaf Coffee Beans 500 g,Water processed decaffeinated beans,Coffee,true
+item-tea-002,business-demo-001,TEA-002,Green Tea 50 bags,Loose leaf style green tea bags,Tea,true
+item-mug-002,business-demo-001,MUG-002,Travel Mug 450 ml,Insulated stainless steel travel mug,Drinkware,true
+item-grinder-001,business-demo-001,GRN-001,Hand Coffee Grinder,Adjustable ceramic burr grinder,Coffee Equipment,true
+item-lamp-001,business-harbor-001,LMP-001,Desk Lamp,Adjustable LED desk lamp,Lighting,true
+item-bulb-001,business-harbor-001,BUL-001,Warm LED Bulb 2 pack,Dimmable warm white LED bulbs,Lighting,true
+item-vase-001,business-harbor-001,VAS-001,Ceramic Vase,Blue glazed ceramic vase,Home Decor,true
+item-plant-001,business-harbor-001,PLT-001,Indoor Fern,Small indoor fern in nursery pot,Plants,true
+item-planter-001,business-harbor-001,POT-001,Ceramic Planter,Medium ceramic planter with drainage,Home Decor,true
+item-harbor-mug-001,business-harbor-001,MUG-001,Enamel Camp Mug,Blue enamel mug with handle,Drinkware,true

@@ -1,0 +1,164 @@
+{
+  "evaluation_set": "stockpilot-graph-rag-v1",
+  "description": "Synthetic inventory and PRD questions for the model-free lexical GraphRAG path.",
+  "data_scope": "Synthetic sample data and local product-requirements.md only.",
+  "cases": [
+    {
+      "case_id": "stock-tea-main-shop",
+      "business_id": "business-demo-001",
+      "query": "What is the stock of Breakfast Tea 100 bags at Main Shop and its low-stock threshold?",
+      "expected_item_ids": ["item-tea-001"],
+      "expected_location_ids": ["location-shop-001"],
+      "expected_stock_facts": [
+        {"item_id": "item-tea-001", "location_id": "location-shop-001", "on_hand": 6, "threshold": 7}
+      ],
+      "expected_related_item_ids": ["item-tea-002"],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "coffee-explicit-relationships",
+      "business_id": "business-demo-001",
+      "query": "Which items are explicitly used with Whole Bean Coffee 1 kg?",
+      "expected_item_ids": ["item-coffee-001"],
+      "expected_location_ids": [],
+      "expected_related_item_ids": ["item-filter-001", "item-grinder-001"],
+      "required_sources": []
+    },
+    {
+      "case_id": "low-stock-main-shop",
+      "business_id": "business-demo-001",
+      "query": "Which items are low stock in Main Shop?",
+      "expected_item_ids": [],
+      "expected_location_ids": ["location-shop-001"],
+      "expected_stock_facts": [
+        {"item_id": "item-tea-001", "location_id": "location-shop-001", "on_hand": 6, "threshold": 7},
+        {"item_id": "item-mug-002", "location_id": "location-shop-001", "on_hand": 6, "threshold": 7},
+        {"item_id": "item-grinder-001", "location_id": "location-shop-001", "on_hand": 3, "threshold": 4}
+      ],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "low-stock-all-northstar",
+      "business_id": "business-demo-001",
+      "query": "List all low stock items across locations.",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "expected_stock_facts": [
+        {"item_id": "item-coffee-001", "location_id": "location-popup-001", "on_hand": 4, "threshold": 5},
+        {"item_id": "item-tea-001", "location_id": "location-shop-001", "on_hand": 6, "threshold": 7},
+        {"item_id": "item-tea-001", "location_id": "location-popup-001", "on_hand": 2, "threshold": 4},
+        {"item_id": "item-mug-001", "location_id": "location-popup-001", "on_hand": 3, "threshold": 4},
+        {"item_id": "item-coffee-002", "location_id": "location-popup-001", "on_hand": 3, "threshold": 4},
+        {"item_id": "item-tea-002", "location_id": "location-popup-001", "on_hand": 4, "threshold": 4},
+        {"item_id": "item-mug-002", "location_id": "location-shop-001", "on_hand": 6, "threshold": 7},
+        {"item_id": "item-mug-002", "location_id": "location-popup-001", "on_hand": 2, "threshold": 2},
+        {"item_id": "item-grinder-001", "location_id": "location-shop-001", "on_hand": 3, "threshold": 4},
+        {"item_id": "item-grinder-001", "location_id": "location-popup-001", "on_hand": 3, "threshold": 3}
+      ],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "count-operation-policy",
+      "business_id": "business-demo-001",
+      "query": "What does the PRD require a count operation to record?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "negative-stock-policy",
+      "business_id": "business-demo-001",
+      "query": "What happens if an operation would reduce stock below zero?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "transfer-policy",
+      "business_id": "business-demo-001",
+      "query": "What does the PRD require when transferring stock between two locations?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "tea-category-popup",
+      "business_id": "business-demo-001",
+      "query": "Show Tea items at Weekend Pop-up.",
+      "expected_item_ids": ["item-tea-001", "item-tea-002"],
+      "expected_location_ids": ["location-popup-001"],
+      "expected_stock_facts": [
+        {"item_id": "item-tea-001", "location_id": "location-popup-001", "on_hand": 2, "threshold": 4},
+        {"item_id": "item-tea-002", "location_id": "location-popup-001", "on_hand": 4, "threshold": 4}
+      ],
+      "expected_related_item_ids": ["item-tea-002"],
+      "required_sources": []
+    },
+    {
+      "case_id": "cross-business-item-exclusion",
+      "business_id": "business-demo-001",
+      "query": "Show Desk Lamp stock at Harbor Showroom.",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "expected_stock_facts": [],
+      "expected_related_item_ids": [],
+      "required_sources": []
+    },
+    {
+      "case_id": "movement-audit-fields",
+      "business_id": "business-demo-001",
+      "query": "Which fields must stock movement history preserve?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "forecasting-out-of-scope",
+      "business_id": "business-demo-001",
+      "query": "Is demand forecasting included in the MVP?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["product-requirements.md"]
+    },
+    {
+      "case_id": "harbor-lamp-stock",
+      "business_id": "business-harbor-001",
+      "query": "What is the stock of Desk Lamp at Harbor Showroom?",
+      "expected_item_ids": ["item-lamp-001"],
+      "expected_location_ids": ["location-showroom-001"],
+      "expected_stock_facts": [
+        {"item_id": "item-lamp-001", "location_id": "location-showroom-001", "on_hand": 5, "threshold": 4}
+      ],
+      "expected_related_item_ids": ["item-bulb-001"],
+      "required_sources": []
+    },
+    {
+      "case_id": "sample-relationship-format",
+      "business_id": "business-demo-001",
+      "query": "How are sample item relationships represented?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "required_sources": ["sample-data/README.md"]
+    },
+    {
+      "case_id": "unknown-item-no-fabrication",
+      "business_id": "business-demo-001",
+      "query": "What is the stock of Purple Celestial Widget at Moon Depot?",
+      "expected_item_ids": [],
+      "expected_location_ids": [],
+      "expected_stock_facts": [],
+      "expected_related_item_ids": [],
+      "required_sources": []
+    },
+    {
+      "case_id": "known-item-unknown-location-no-fallback",
+      "business_id": "business-harbor-001",
+      "query": "What is the stock of Desk Lamp at Moon Depot?",
+      "expected_item_ids": ["item-lamp-001"],
+      "expected_location_ids": [],
+      "expected_stock_facts": [],
+      "expected_related_item_ids": [],
+      "required_sources": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+relationship_id,business_id,item_id,related_item_id,relationship_type
+relationship-001,business-demo-001,item-coffee-001,item-filter-001,used_with
+relationship-002,business-demo-001,item-coffee-001,item-grinder-001,used_with
+relationship-003,business-demo-001,item-coffee-002,item-filter-001,used_with
+relationship-004,business-demo-001,item-tea-001,item-tea-002,alternative_to
+relationship-005,business-demo-001,item-mug-001,item-mug-002,alternative_to
+relationship-006,business-harbor-001,item-lamp-001,item-bulb-001,compatible_with
+relationship-007,business-harbor-001,item-vase-001,item-plant-001,styled_with
+relationship-008,business-harbor-001,item-plant-001,item-planter-001,grows_in
